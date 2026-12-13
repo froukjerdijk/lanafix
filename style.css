@@ -42,7 +42,7 @@ a { color: inherit; }
 }
 
 .brand { display: flex; align-items: center; text-decoration: none; }
-.brand img { display: block; height: 58px; width: auto; }
+.brand img { display: block; height: 40px; width: auto; }
 
 .nav nav {
   display: flex;
@@ -303,7 +303,7 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
   font-size: .9rem;
 }
 
-.footer img { height: 44px; width: auto; display: block; }
+.footer img { height: 30px; width: auto; display: block; }
 
 @media (max-width: 640px) {
   .nav nav a:not(.pill) { display: none; }
