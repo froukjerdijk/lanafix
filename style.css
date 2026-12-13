@@ -42,7 +42,7 @@ a { color: inherit; }
 }
 
 .brand { display: flex; align-items: center; text-decoration: none; }
-.brand img { display: block; height: 30px; width: auto; }
+.brand img { display: block; height: 40px; width: auto; }
 
 .nav nav {
   display: flex;
