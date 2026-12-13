@@ -10,7 +10,7 @@
   --muted: #5d5275;
   --line: #e8e0f5;
   --radius: 18px;
-  --display: "Bricolage Grotesque", "Plus Jakarta Sans", Arial, sans-serif;
+  --display: "Saira", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -19,7 +19,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Saira", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
@@ -315,4 +315,4 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
 .values h3 { color: var(--navy); }
 
 h1, h2, h3, .tagline, .bar-label { font-family: var(--display); }
-h1 { text-transform: none; letter-spacing: -.03em; }
+h1 { text-transform: none; letter-spacing: -.01em; }
