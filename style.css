@@ -1,15 +1,16 @@
 :root {
-  --navy: #0b2447;
-  --navy-soft: #1c3a63;
-  --teal: #2f7c88;
-  --teal-light: #3a8f9b;
-  --teal-deep: #1f5f6e;
+  --navy: #1c1336;
+  --navy-soft: #3b2a63;
+  --teal: #7b3fe4;
+  --teal-light: #a66cf0;
+  --teal-deep: #5b21b6;
   --bg: #ffffff;
-  --bg-soft: #f3f6f8;
-  --text: #0b2447;
-  --muted: #4a5d78;
-  --line: #dde4ea;
+  --bg-soft: #f6f2fd;
+  --text: #1c1336;
+  --muted: #5d5275;
+  --line: #e8e0f5;
   --radius: 18px;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -65,7 +66,7 @@ a { color: inherit; }
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 
-.pill:hover { transform: translateY(-1px); background: var(--teal-deep); box-shadow: 0 8px 22px rgba(11, 36, 71, .18); }
+.pill:hover { transform: translateY(-1px); background: var(--teal-deep); box-shadow: 0 8px 22px rgba(60, 20, 120, .18); }
 
 .pill.ghost {
   background: transparent;
@@ -131,7 +132,7 @@ main {
 .bars span:not(.bar-label) {
   flex: 1;
   height: var(--h);
-  background: linear-gradient(180deg, var(--teal-light), var(--navy) 95%);
+  background: linear-gradient(180deg, var(--teal-light), var(--teal-deep));
 }
 
 .bar-label {
@@ -205,11 +206,11 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px;
-  box-shadow: 0 10px 30px rgba(11, 36, 71, .06);
+  box-shadow: 0 10px 30px rgba(60, 20, 120, .06);
   transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.grid .panel:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(11, 36, 71, .1); }
+.grid .panel:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(60, 20, 120, .1); }
 
 .panel p { margin: 0 0 12px; color: var(--muted); }
 .panel p:last-child { margin-bottom: 0; }
@@ -277,7 +278,7 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
 
 .contact .panel {
   max-width: none;
-  background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+  background: linear-gradient(135deg, var(--teal-light), var(--teal-deep));
   border: none;
   color: #fff;
 }
@@ -312,3 +313,6 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
 
 .values .panel { border-top: 4px solid var(--teal); }
 .values h3 { color: var(--navy); }
+
+h1, h2, h3, .tagline, .bar-label { font-family: var(--display); }
+h1 { text-transform: none; letter-spacing: -.03em; }
