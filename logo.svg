@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="Lanafix">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a8f9b"/>
+      <stop offset="1" stop-color="#1f5f6e"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#t)" stroke-linecap="round">
+    <path d="M8 70 C 40 46, 80 40, 112 42" stroke-width="5"/>
+    <path d="M4 88 C 38 64, 80 56, 116 58" stroke-width="6"/>
+    <path d="M22 108 C 52 82, 86 74, 118 74" stroke-width="4"/>
+  </g>
+  <text x="122" y="100" font-family="Montserrat, 'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="86" letter-spacing="-2"><tspan fill="#0b2447">LANA</tspan><tspan fill="url(#t)">FIX</tspan></text>
+  <g>
+    <rect x="490" y="4" width="22" height="22" rx="3" fill="#2f7c88"/>
+    <rect x="470" y="14" width="13" height="13" rx="2" fill="#2f7c88"/>
+    <rect x="456" y="28" width="13" height="13" rx="2" fill="#0b2447"/>
+    <rect x="474" y="32" width="15" height="15" rx="2" fill="#2f7c88"/>
+  </g>
+</svg>
