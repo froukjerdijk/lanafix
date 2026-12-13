@@ -55,13 +55,9 @@ a { color: inherit; }
 }
 
 .mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: var(--blue);
-  font-weight: 800;
 }
 
 .nav nav {
