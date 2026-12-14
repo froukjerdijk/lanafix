@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214c">
+<link rel="stylesheet" href="style.css?v=20261214e">
 </head>
 <body>
 <header class="nav">
@@ -41,10 +41,11 @@
         <a class="pill ghost" href="#diensten">Wat we doen</a>
       </div>
     </div>
-    <div class="bars" aria-hidden="true"><span style="--h:92%"></span><span style="--h:78%"></span><span style="--h:64%"></span><span style="--h:50%"></span><span style="--h:38%"></span><span style="--h:26%"></span><span style="--h:18%"></span><span style="--h:26%"></span><span style="--h:38%"></span><span style="--h:50%"></span><span style="--h:64%"></span><span style="--h:78%"></span><span style="--h:92%"></span>
+    <div class="bars" aria-hidden="true"><span style="--h:92%;--d:6;--i:0"></span><span style="--h:78%;--d:5;--i:1"></span><span style="--h:64%;--d:4;--i:2"></span><span style="--h:50%;--d:3;--i:3"></span><span style="--h:38%;--d:2;--i:4"></span><span style="--h:26%;--d:1;--i:5"></span><span style="--h:18%;--d:0;--i:6"></span><span style="--h:26%;--d:1;--i:7"></span><span style="--h:38%;--d:2;--i:8"></span><span style="--h:50%;--d:3;--i:9"></span><span style="--h:64%;--d:4;--i:10"></span><span style="--h:78%;--d:5;--i:11"></span><span style="--h:92%;--d:6;--i:12"></span>
       <span class="bar-label left">lanafix.com</span>
       <span class="bar-label right">Think.<br>Create.<br>Fix.</span>
     </div>
+    <div class="bars-fade" aria-hidden="true"></div>
   </section>
 
   <section id="diensten" class="block">
@@ -133,6 +134,19 @@
 </footer>
 <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Sluiten">&times;</button><img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens"></dialog>
 <script>
+const bars=document.querySelector('.bars');
+const fade=document.querySelector('.bars-fade');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  const r=bars.getBoundingClientRect();
+  const vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*0.95-r.bottom)/(vh*0.55)));
+  bars.parentElement.style.setProperty('--p',still?0:p.toFixed(3));
+}
+if(!still){addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();}
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.block h2, .panel, .now-text, .now-open').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 const lb=document.getElementById('lightbox');
 document.querySelector('.now-open').addEventListener('click',()=>lb.showModal());
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lightbox-close'))lb.close();});
