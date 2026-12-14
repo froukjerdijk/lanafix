@@ -53,7 +53,8 @@ a { color: inherit; }
 }
 
 .nav nav a { text-decoration: none; }
-.nav nav a:hover { color: var(--teal); }
+.nav nav a:not(.pill) { display: inline-block; transition: transform .2s cubic-bezier(.2, .8, .2, 1), color .2s ease; }
+.nav nav a:not(.pill):hover { color: var(--teal); transform: translateY(-4px); }
 
 .pill {
   display: inline-block;
@@ -366,12 +367,5 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 @media (max-width: 760px) { .now-open { justify-self: center; } }
 .lightbox-close { position: fixed; top: 18px; right: 18px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); z-index: 2; }
 .lightbox-close:hover { background: var(--teal); color: #fff; }
-.steps li.panel { transition: transform .25s cubic-bezier(.2, .8, .2, 1), background .25s ease, box-shadow .25s ease, opacity .7s ease; }
-.steps li.panel:hover {
-  transform: translateY(-8px);
-  background: linear-gradient(135deg, var(--teal-light), var(--teal-deep));
-  border-color: transparent;
-  box-shadow: 0 18px 40px rgba(91, 33, 182, .3);
-}
-.steps li.panel:hover strong, .steps li.panel:hover span { color: #fff; }
-.steps li.panel:hover::before { background: #fff; color: var(--teal-deep); }
+.steps li.panel { transition: transform .15s ease, box-shadow .15s ease, opacity .7s ease; }
+.steps li.panel:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(60, 20, 120, .1); }
