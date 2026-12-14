@@ -369,3 +369,14 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 .lightbox-close:hover { background: var(--teal); color: #fff; }
 .steps li.panel { transition: transform .15s ease, box-shadow .15s ease, opacity .7s ease; }
 .steps li.panel:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(60, 20, 120, .1); }
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: clamp(50px, 7vw, 90px);
+  background: linear-gradient(180deg, rgba(91, 33, 182, .55), rgba(155, 93, 229, .18) 55%, rgba(155, 93, 229, 0));
+  opacity: var(--glow, 0);
+  pointer-events: none;
+}
