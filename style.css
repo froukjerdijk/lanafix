@@ -383,3 +383,9 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 .review-line { margin: 22px 0 0; color: #fff; font-weight: 500; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .review-btn { display: inline-block; padding: 10px 20px; border-radius: 999px; background: #fff; color: var(--teal-deep) !important; font-weight: 700; text-decoration: none; transition: transform .2s ease; }
 .review-btn:hover { transform: translateY(-2px); }
+.socials { display: inline-flex; gap: 10px; vertical-align: middle; }
+.social { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff !important; transition: transform .2s ease, background .2s ease; }
+.social svg { width: 18px; height: 18px; }
+.social:hover { transform: translateY(-3px); background: var(--teal-deep); }
+.contact .socials-line { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; }
+.contact .social { background: #fff; color: var(--teal-deep) !important; }
