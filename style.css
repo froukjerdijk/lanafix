@@ -111,15 +111,25 @@ main {
 }
 
 .tagline {
-  display: inline-block;
-  margin: 26px 0 30px;
-  padding: 10px 26px;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0 30px;
   font-weight: 600;
-  font-size: 1.05rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--teal-light), var(--teal-deep));
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--teal-deep);
 }
+.tagline::before, .tagline::after {
+  content: "";
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--teal-light), var(--teal-deep));
+  flex: none;
+}
+.tagline::after { background: linear-gradient(90deg, var(--teal-deep), var(--teal-light)); }
 
 .bars {
   position: relative;
@@ -312,7 +322,8 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
 @media (max-width: 640px) {
   .nav nav a:not(.pill) { display: none; }
   .bar-label { display: none; }
-  .tagline { font-size: .85rem; padding: 9px 18px; }
+  .tagline { font-size: .95rem; gap: 10px; }
+  .tagline::before, .tagline::after { width: 18px; }
 }
 
 .values .panel { border-top: 4px solid var(--teal); }
