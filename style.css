@@ -331,3 +331,10 @@ h3 { margin: 8px 0; font-size: 1.2rem; color: var(--navy); }
 
 h1, h2, h3, .tagline, .bar-label { font-family: var(--display); }
 h1 { text-transform: none; letter-spacing: -.01em; }
+
+.now { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.now-text h3 { font-size: 1.6rem; margin: 8px 0 12px; }
+.now-text p { color: var(--muted); }
+.now-text .note { font-size: .85rem; opacity: .8; }
+.now-shot { width: 100%; max-height: 620px; object-fit: cover; object-position: top; border-radius: 18px; box-shadow: 0 20px 50px rgba(60, 20, 120, .22); }
+@media (max-width: 760px) { .now { grid-template-columns: 1fr; gap: 24px; } }
