@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214b">
+<link rel="stylesheet" href="style.css?v=20261214c">
 </head>
 <body>
 <header class="nav">
@@ -131,11 +131,11 @@
   <span>Think. Create. Fix.</span>
   <span>© 2026 Lanafix</span>
 </footer>
-<dialog class="lightbox" id="lightbox"><img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens"></dialog>
+<dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Sluiten">&times;</button><img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens"></dialog>
 <script>
 const lb=document.getElementById('lightbox');
 document.querySelector('.now-open').addEventListener('click',()=>lb.showModal());
-lb.addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lightbox-close'))lb.close();});
 </script>
 </body>
 </html>

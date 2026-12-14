@@ -342,7 +342,9 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 .now-open { all: unset; cursor: zoom-in; justify-self: end; display: block; width: 100%; max-width: 440px; }
 .now-open .now-shot { max-width: none; transition: transform .2s; }
 .now-open:hover .now-shot { transform: scale(1.02); }
-.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: auto; cursor: zoom-out; border-radius: 16px; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: auto; border-radius: 16px; }
 .lightbox::backdrop { background: rgba(20, 10, 40, .8); }
 .lightbox img { display: block; width: min(1000px, 94vw); height: auto; }
 @media (max-width: 760px) { .now-open { justify-self: center; } }
+.lightbox-close { position: fixed; top: 18px; right: 18px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); z-index: 2; }
+.lightbox-close:hover { background: var(--teal); color: #fff; }
