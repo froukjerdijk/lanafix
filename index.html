@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214">
+<link rel="stylesheet" href="style.css?v=20261214b">
 </head>
 <body>
 <header class="nav">
@@ -79,7 +79,7 @@
         <p>PinControl is een voorbeeld van wat Lanafix voor jouw bedrijf kan maken: een app die precies past bij hoe jij werkt en het probleem oplost waar jij tegenaan loopt.</p>
         <p class="note">Voorbeeld met testgegevens.</p>
       </div>
-      <img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens" class="now-shot">
+      <button class="now-open" type="button" aria-label="Vergroot de afbeelding"><img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens" class="now-shot"></button>
     </div>
   </section>
 
@@ -131,5 +131,11 @@
   <span>Think. Create. Fix.</span>
   <span>© 2026 Lanafix</span>
 </footer>
+<dialog class="lightbox" id="lightbox"><img src="pincontrol.jpg" alt="Schermafbeelding van PinControl met testgegevens"></dialog>
+<script>
+const lb=document.getElementById('lightbox');
+document.querySelector('.now-open').addEventListener('click',()=>lb.showModal());
+lb.addEventListener('click',()=>lb.close());
+</script>
 </body>
 </html>
