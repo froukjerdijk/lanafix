@@ -19,8 +19,7 @@
 .q-hero { text-align: center; padding: clamp(48px, 8vw, 90px) 0 10px; }
 .q-hero h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); }
 .q-hero .lead { max-width: 620px; }
-.q-progress { position: sticky; top: 69px; z-index: 5; height: 5px; background: var(--line); border-radius: 5px; margin: 26px 0 10px; overflow: hidden; }
-.q-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-light), var(--teal-deep)); transition: width .3s ease; }
+.q-progress { max-width: 780px; height: 4px; border-radius: 4px; margin: 26px auto 22px; background: var(--teal-light); }
 form { max-width: 780px; margin: 0 auto 70px; }
 fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: clamp(20px, 4vw, 32px); margin: 0 0 22px; box-shadow: 0 10px 30px rgba(60, 20, 120, .05); }
 legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: var(--navy); }
@@ -105,7 +104,7 @@ fieldset.bad { border-color: #e7a3b5; }
     <p class="tagline">You bring the idea. We build the website.</p>
   </section>
 
-  <div class="q-progress" aria-hidden="true"><span id="bar"></span></div>
+  <div class="q-progress" aria-hidden="true"></div>
 
   <form id="form" novalidate>
     <fieldset>
@@ -342,7 +341,6 @@ function progress() {
   const sets = [...form.querySelectorAll('fieldset')];
   const filled = sets.filter(fs => [...fs.querySelectorAll('input[name], textarea, select')].some(el =>
     (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value.trim() !== '')).length;
-  document.getElementById('bar').style.width = (filled / sets.length * 100) + '%';
 }
 
 function buildText() {
