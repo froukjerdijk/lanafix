@@ -64,8 +64,6 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--t
 .add { font: inherit; font-weight: 600; color: var(--teal-deep); background: none; border: 1.5px dashed var(--teal-light); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .add:hover { background: var(--bg-soft); }
 .req { color: var(--teal); }
-.note-box { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--bg-soft); border-left: 4px solid var(--teal); color: var(--muted); font-size: .95rem; }
-.files-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
 .send { text-align: center; padding: 10px 0 0; }
 .send .pill { border: none; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 14px 34px; cursor: pointer; }
 .send p { color: var(--muted); font-size: .92rem; margin: 12px auto 0; max-width: 520px; }
@@ -220,10 +218,6 @@ fieldset.bad { border-color: #e7a3b5; }
       </div>
       <label class="f" for="beeld">Beschrijf welke afbeeldingen je zoekt of hebt <small>(optioneel)</small></label>
       <textarea id="beeld" name="Omschrijving afbeeldingen" placeholder="Bijvoorbeeld: een grote foto van de winkel bovenaan, en foto's van mijn producten."></textarea>
-      <label class="f" for="bestanden">Kies alvast je bestanden <small>(optioneel)</small></label>
-      <input type="file" id="bestanden" multiple accept="image/*,.pdf,.svg">
-      <ul class="files-list" id="fileslist"></ul>
-      <p class="note-box">Je bestanden worden niet automatisch verstuurd. Als je straks op versturen klikt, opent je e-mailprogramma met al je antwoorden. Voeg de bestanden daar als bijlage toe, of stuur ze via WeTransfer naar info@lanafix.com.</p>
     </fieldset>
 
     <fieldset>
@@ -247,7 +241,7 @@ fieldset.bad { border-color: #e7a3b5; }
   <section class="done" id="done">
     <div class="panel wide">
       <h2>Bijna klaar!</h2>
-      <p>Je e-mailprogramma is geopend met al je antwoorden. Controleer de e-mail, voeg eventueel je foto's of logo toe als bijlage en druk op verzenden.</p>
+      <p>Je e-mailprogramma is geopend met al je antwoorden. Controleer de e-mail en druk op verzenden. We nemen daarna contact met je op.</p>
       <p>Opende er niets? Kopieer dan je antwoorden en plak ze in een e-mail aan <strong>info@lanafix.com</strong>.</p>
       <div class="actions">
         <button class="pill" type="button" id="copy">Kopieer mijn antwoorden</button>
@@ -357,10 +351,6 @@ function buildText() {
       const c = chosenColors();
       lines.push('Gekozen kleuren: ' + (c.length ? c.join(', ') : '-'));
     }
-    if (fs.querySelector('#bestanden')) {
-      const f = [...document.getElementById('bestanden').files].map(x => x.name);
-      lines.push('Bestanden (als bijlage): ' + (f.length ? f.join(', ') : '-'));
-    }
     lines.push('');
   });
   return lines.join('\n');
@@ -374,9 +364,6 @@ function mailto() {
 
 form.addEventListener('input', e => { const fs = e.target.closest('fieldset'); if (fs && ![...fs.querySelectorAll('[required]')].some(el => !el.value.trim())) fs.classList.remove('bad'); save(); });
 form.addEventListener('change', save);
-document.getElementById('bestanden').addEventListener('change', e => {
-  document.getElementById('fileslist').innerHTML = [...e.target.files].map(f => '<li>📎 ' + f.name.replace(/[<>&]/g, '') + '</li>').join('');
-});
 
 form.addEventListener('submit', e => {
   e.preventDefault();
