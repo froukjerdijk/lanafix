@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vragenlijst website · Lanafix</title>
+<meta name="description" content="Wil je een website laten maken door Lanafix? Vul deze korte vragenlijst in, dan weten we meteen wat je zoekt.">
+<meta name="robots" content="noindex">
+<link rel="shortcut icon" href="../favicon.ico?v=3">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta property="og:title" content="Vragenlijst website · Lanafix">
+<meta property="og:image" content="https://lanafix.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261215a">
+<style>
+.q-hero { text-align: center; padding: clamp(48px, 8vw, 90px) 0 10px; }
+.q-hero h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); }
+.q-hero .lead { max-width: 620px; }
+.q-progress { position: sticky; top: 69px; z-index: 5; height: 5px; background: var(--line); border-radius: 5px; margin: 26px 0 10px; overflow: hidden; }
+.q-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-light), var(--teal-deep)); transition: width .3s ease; }
+form { max-width: 780px; margin: 0 auto 70px; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: clamp(20px, 4vw, 32px); margin: 0 0 22px; box-shadow: 0 10px 30px rgba(60, 20, 120, .05); }
+legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: var(--navy); }
+legend .nr { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: .95rem; background: linear-gradient(135deg, var(--teal-light), var(--teal-deep)); }
+legend + * { clear: both; }
+.hint { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+label.f { display: block; font-weight: 600; margin: 14px 0 6px; color: var(--navy); }
+label.f small { font-weight: 400; color: var(--muted); }
+input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date], textarea, select {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; transition: border-color .15s, background .15s;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(123, 63, 228, .12); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg-soft); font-weight: 600; color: var(--navy-soft); transition: all .15s ease; }
+.chips label:hover span { border-color: var(--teal-light); }
+.chips input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chips input:focus-visible + span { box-shadow: 0 0 0 4px rgba(123, 63, 228, .25); }
+.styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 6px 0; }
+.styles label { cursor: pointer; position: relative; }
+.styles input { position: absolute; opacity: 0; pointer-events: none; }
+.styles .card { display: block; height: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; transition: all .15s ease; }
+.styles .card b { display: block; font-family: var(--display); color: var(--navy); }
+.styles .card i { font-style: normal; font-size: .88rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 2px; }
+.styles .sw { display: flex; gap: 4px; margin-bottom: 8px; }
+.styles .sw em { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.06); }
+.styles input:checked + .card { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(123, 63, 228, .18); background: var(--bg-soft); }
+.styles input:focus-visible + .card { box-shadow: 0 0 0 4px rgba(123, 63, 228, .3); }
+.colors { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 6px 0; }
+.color { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg-soft); }
+.color input[type=color] { width: 36px; height: 36px; border: none; border-radius: 50%; padding: 0; background: none; cursor: pointer; }
+.color input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.color input[type=color]::-webkit-color-swatch { border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.color input[type=color]::-moz-color-swatch { border: 2px solid #fff; border-radius: 50%; }
+.color code { font-size: .85rem; color: var(--muted); }
+.color button { border: none; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 0 2px; }
+.add { font: inherit; font-weight: 600; color: var(--teal-deep); background: none; border: 1.5px dashed var(--teal-light); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.add:hover { background: var(--bg-soft); }
+.req { color: var(--teal); }
+.note-box { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--bg-soft); border-left: 4px solid var(--teal); color: var(--muted); font-size: .95rem; }
+.files-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
+.send { text-align: center; padding: 10px 0 0; }
+.send .pill { border: none; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 14px 34px; cursor: pointer; }
+.send p { color: var(--muted); font-size: .92rem; margin: 12px auto 0; max-width: 520px; }
+.done { display: none; max-width: 780px; margin: 0 auto 70px; }
+.done.show { display: block; }
+.done .panel { background: linear-gradient(135deg, var(--navy), var(--teal-deep)); color: #fff; border: none; }
+.done h2 { color: #fff; }
+.done .panel p { color: rgba(255,255,255,.85); }
+.done .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.done .pill { background: #fff; color: var(--navy) !important; border: none; font: inherit; font-weight: 700; cursor: pointer; }
+.done .pill.ghost { background: transparent; color: #fff !important; border: 2px solid #fff; }
+.err { color: #c0264b; font-weight: 600; text-align: center; min-height: 1.4em; margin: 10px 0 0; }
+fieldset.bad { border-color: #e7a3b5; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../"><img src="../logo.svg?v=2" alt="Lanafix"></a>
+  <nav>
+    <a href="../#diensten">Diensten</a>
+    <a class="pill" href="../#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="q-hero">
+    <h1>Jouw website,<br><em>jouw wensen.</em></h1>
+    <p class="lead">Wil je een website laten maken door Lanafix? Vul deze vragenlijst in, dan weten we meteen wat je zoekt. Het duurt ongeveer 10 minuten. Weet je iets nog niet? Sla het gerust over.</p>
+    <p class="tagline">You bring the idea. We build the website.</p>
+  </section>
+
+  <div class="q-progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend><span class="nr">1</span>Over jou</legend>
+      <p class="hint">Zodat we weten met wie we praten en hoe we je kunnen bereiken.</p>
+      <div class="two">
+        <div><label class="f" for="naam">Je naam <span class="req">*</span></label><input type="text" id="naam" name="Naam" autocomplete="name" required></div>
+        <div><label class="f" for="bedrijf">Bedrijf of organisatie <small>(optioneel)</small></label><input type="text" id="bedrijf" name="Bedrijf" autocomplete="organization"></div>
+        <div><label class="f" for="mail">E-mailadres <span class="req">*</span></label><input type="email" id="mail" name="E-mail" autocomplete="email" required></div>
+        <div><label class="f" for="tel">Telefoonnummer <small>(optioneel)</small></label><input type="tel" id="tel" name="Telefoon" autocomplete="tel"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">2</span>Naam van de website</legend>
+      <p class="hint">Hoe moet de website heten? Dit komt bijvoorbeeld bovenaan de site en in het tabblad van de browser.</p>
+      <label class="f" for="sitenaam">Naam van de website <span class="req">*</span></label>
+      <input type="text" id="sitenaam" name="Naam website" placeholder="Bijvoorbeeld: Bakkerij De Molen" required>
+      <label class="f">Heb je al een domeinnaam (zoals jouwnaam.nl)?</label>
+      <div class="chips" data-group="Domeinnaam">
+        <label><input type="radio" name="Domeinnaam" value="Ja, die heb ik al"><span>Ja, die heb ik al</span></label>
+        <label><input type="radio" name="Domeinnaam" value="Nee, nog niet"><span>Nee, nog niet</span></label>
+        <label><input type="radio" name="Domeinnaam" value="Weet ik niet"><span>Weet ik niet</span></label>
+      </div>
+      <label class="f" for="domein">Welke domeinnaam heb je of wil je graag? <small>(optioneel)</small></label>
+      <input type="text" id="domein" name="Gewenste domeinnaam" placeholder="bakkerijdemolen.nl">
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">3</span>Onderwerp</legend>
+      <p class="hint">Waar gaat de website over? Vertel in je eigen woorden wie je bent en wat je doet.</p>
+      <label class="f" for="onderwerp">Onderwerp <span class="req">*</span></label>
+      <textarea id="onderwerp" name="Onderwerp" placeholder="Bijvoorbeeld: ik ben fotograaf in Amsterdam en maak vooral bruiloftsfoto's." required></textarea>
+      <label class="f" for="doelgroep">Voor wie is de website bedoeld? <small>(optioneel)</small></label>
+      <input type="text" id="doelgroep" name="Doelgroep" placeholder="Bijvoorbeeld: stellen die gaan trouwen, buurtbewoners, bedrijven">
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">4</span>Doel</legend>
+      <p class="hint">Wat moet de website voor je doen? Je mag meerdere dingen aanklikken.</p>
+      <div class="chips">
+        <label><input type="checkbox" name="Doel" value="Informatie geven"><span>Informatie geven</span></label>
+        <label><input type="checkbox" name="Doel" value="Nieuwe klanten vinden"><span>Nieuwe klanten vinden</span></label>
+        <label><input type="checkbox" name="Doel" value="Mijn werk laten zien"><span>Mijn werk laten zien</span></label>
+        <label><input type="checkbox" name="Doel" value="Producten verkopen"><span>Producten verkopen</span></label>
+        <label><input type="checkbox" name="Doel" value="Afspraken of reserveringen"><span>Afspraken of reserveringen</span></label>
+        <label><input type="checkbox" name="Doel" value="Contact makkelijker maken"><span>Contact makkelijker maken</span></label>
+        <label><input type="checkbox" name="Doel" value="Vertrouwen en uitstraling"><span>Vertrouwen en uitstraling</span></label>
+      </div>
+      <label class="f" for="doeluitleg">Wanneer is de website voor jou geslaagd? <small>(optioneel)</small></label>
+      <textarea id="doeluitleg" name="Toelichting doel" placeholder="Bijvoorbeeld: als mensen via de site een afspraak maken in plaats van te bellen."></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">5</span>Kleuren</legend>
+      <p class="hint">Kies de kleuren die je mooi vindt of die bij je bedrijf horen. Klik op de knop en kies een kleur. Je kunt er maximaal vijf kiezen.</p>
+      <div class="colors" id="colors"></div>
+      <label class="f" for="kleuruitleg">Of beschrijf de kleuren in woorden <small>(optioneel)</small></label>
+      <input type="text" id="kleuruitleg" name="Kleuren in woorden" placeholder="Bijvoorbeeld: zacht groen en crème, geen felle kleuren">
+      <label class="f">Heb je al een logo of huisstijl?</label>
+      <div class="chips">
+        <label><input type="radio" name="Logo en huisstijl" value="Ja, logo en huisstijl"><span>Ja, logo en huisstijl</span></label>
+        <label><input type="radio" name="Logo en huisstijl" value="Alleen een logo"><span>Alleen een logo</span></label>
+        <label><input type="radio" name="Logo en huisstijl" value="Nee, nog niet"><span>Nee, nog niet</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">6</span>Stijl</legend>
+      <p class="hint">Welke sfeer past bij jou? Kies er één of meer.</p>
+      <div class="styles">
+        <label><input type="checkbox" name="Stijl" value="Minimalistisch"><span class="card"><span class="sw"><em style="background:#fff"></em><em style="background:#e5e5e5"></em><em style="background:#111"></em></span><b>Minimalistisch</b><i>Rustig, veel wit, weinig poespas</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Zakelijk"><span class="card"><span class="sw"><em style="background:#0f2a4a"></em><em style="background:#5b7fa6"></em><em style="background:#f2f4f7"></em></span><b>Zakelijk</b><i>Strak, betrouwbaar, professioneel</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Speels"><span class="card"><span class="sw"><em style="background:#ff7a59"></em><em style="background:#ffd23f"></em><em style="background:#3bceac"></em></span><b>Speels</b><i>Vrolijk, kleurrijk, met humor</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Luxe"><span class="card"><span class="sw"><em style="background:#151515"></em><em style="background:#b8975a"></em><em style="background:#f4efe6"></em></span><b>Luxe</b><i>Chic, verfijnd, exclusief</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Warm en persoonlijk"><span class="card"><span class="sw"><em style="background:#c96f4a"></em><em style="background:#e9c9a8"></em><em style="background:#fbf6ef"></em></span><b>Warm en persoonlijk</b><i>Gezellig, uitnodigend, dichtbij</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Modern en stoer"><span class="card"><span class="sw"><em style="background:#111"></em><em style="background:#7b3fe4"></em><em style="background:#c6ff3d"></em></span><b>Modern en stoer</b><i>Opvallend, grote letters, contrast</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Natuurlijk"><span class="card"><span class="sw"><em style="background:#4f6b45"></em><em style="background:#a3b18a"></em><em style="background:#f1efe4"></em></span><b>Natuurlijk</b><i>Aards, zacht, rustgevend</i></span></label>
+        <label><input type="checkbox" name="Stijl" value="Weet ik nog niet"><span class="card"><span class="sw"><em style="background:linear-gradient(135deg,#a66cf0,#5b21b6)"></em></span><b>Weet ik nog niet</b><i>Lanafix mag een voorstel doen</i></span></label>
+      </div>
+      <label class="f" for="voorbeelden">Websites die je mooi vindt <small>(optioneel)</small></label>
+      <textarea id="voorbeelden" name="Voorbeeldwebsites" placeholder="Plak hier links en vertel wat je er mooi aan vindt."></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">7</span>Welke informatie</legend>
+      <p class="hint">Welke pagina's of onderdelen wil je op de website? Klik aan wat je nodig hebt.</p>
+      <div class="chips">
+        <label><input type="checkbox" name="Onderdelen" value="Home"><span>Home</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Over mij of ons"><span>Over mij of ons</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Diensten of producten"><span>Diensten of producten</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Prijzen"><span>Prijzen</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Portfolio of fotogalerij"><span>Portfolio of fotogalerij</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Contactformulier"><span>Contactformulier</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Adres en openingstijden"><span>Adres en openingstijden</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Veelgestelde vragen"><span>Veelgestelde vragen</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Nieuws of blog"><span>Nieuws of blog</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Agenda"><span>Agenda</span></label>
+        <label><input type="checkbox" name="Onderdelen" value="Links naar social media"><span>Links naar social media</span></label>
+      </div>
+      <label class="f" for="info">Welke informatie moet er zeker op staan? <span class="req">*</span></label>
+      <textarea id="info" name="Informatie op de site" placeholder="Bijvoorbeeld: mijn diensten met prijzen, mijn werkgebied, hoe je een afspraak maakt." required></textarea>
+      <label class="f">Wie schrijft de teksten?</label>
+      <div class="chips">
+        <label><input type="radio" name="Teksten" value="Ik lever de teksten zelf aan"><span>Ik lever ze zelf aan</span></label>
+        <label><input type="radio" name="Teksten" value="Graag hulp met de teksten"><span>Graag hulp daarbij</span></label>
+        <label><input type="radio" name="Teksten" value="Weet ik nog niet"><span>Weet ik nog niet</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">8</span>Afbeeldingen</legend>
+      <p class="hint">Welke foto's, plaatjes of logo's wil je op de website?</p>
+      <div class="chips">
+        <label><input type="checkbox" name="Afbeeldingen" value="Eigen foto's"><span>Eigen foto's</span></label>
+        <label><input type="checkbox" name="Afbeeldingen" value="Mijn logo"><span>Mijn logo</span></label>
+        <label><input type="checkbox" name="Afbeeldingen" value="Rechtenvrije stockfoto's"><span>Rechtenvrije stockfoto's</span></label>
+        <label><input type="checkbox" name="Afbeeldingen" value="Illustraties of iconen"><span>Illustraties of iconen</span></label>
+        <label><input type="checkbox" name="Afbeeldingen" value="Weet ik nog niet"><span>Weet ik nog niet</span></label>
+      </div>
+      <label class="f" for="beeld">Beschrijf welke afbeeldingen je zoekt of hebt <small>(optioneel)</small></label>
+      <textarea id="beeld" name="Omschrijving afbeeldingen" placeholder="Bijvoorbeeld: een grote foto van de winkel bovenaan, en foto's van mijn producten."></textarea>
+      <label class="f" for="bestanden">Kies alvast je bestanden <small>(optioneel)</small></label>
+      <input type="file" id="bestanden" multiple accept="image/*,.pdf,.svg">
+      <ul class="files-list" id="fileslist"></ul>
+      <p class="note-box">Je bestanden worden niet automatisch verstuurd. Als je straks op versturen klikt, opent je e-mailprogramma met al je antwoorden. Voeg de bestanden daar als bijlage toe, of stuur ze via WeTransfer naar info@lanafix.com.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="nr">9</span>Tot slot</legend>
+      <div class="two">
+        <div><label class="f" for="wanneer">Wanneer wil je de website online hebben? <small>(optioneel)</small></label><input type="date" id="wanneer" name="Gewenste datum online"></div>
+        <div><label class="f" for="budget">Wat is ongeveer je budget? <small>(optioneel)</small></label>
+          <select id="budget" name="Budget"><option value="">Kies…</option><option>Tot €250</option><option>€250 tot €500</option><option>€500 tot €1.000</option><option>Meer dan €1.000</option><option>Weet ik nog niet</option></select></div>
+      </div>
+      <label class="f" for="extra">Wil je nog iets kwijt? <small>(optioneel)</small></label>
+      <textarea id="extra" name="Overige opmerkingen" placeholder="Alles wat je verder belangrijk vindt."></textarea>
+    </fieldset>
+
+    <div class="send">
+      <button class="pill" type="submit">Verstuur mijn antwoorden</button>
+      <p class="err" id="err" role="alert"></p>
+      <p>Je e-mailprogramma opent met je antwoorden erin. Je hoeft alleen nog op verzenden te drukken. Je antwoorden blijven op dit apparaat bewaard tot je ze verstuurt.</p>
+    </div>
+  </form>
+
+  <section class="done" id="done">
+    <div class="panel wide">
+      <h2>Bijna klaar!</h2>
+      <p>Je e-mailprogramma is geopend met al je antwoorden. Controleer de e-mail, voeg eventueel je foto's of logo toe als bijlage en druk op verzenden.</p>
+      <p>Opende er niets? Kopieer dan je antwoorden en plak ze in een e-mail aan <strong>info@lanafix.com</strong>.</p>
+      <div class="actions">
+        <button class="pill" type="button" id="copy">Kopieer mijn antwoorden</button>
+        <a class="pill ghost" id="again" href="#">Opnieuw openen in e-mail</a>
+        <button class="pill ghost" type="button" id="back">Antwoorden aanpassen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="../logo.svg?v=2" alt="Lanafix">
+  <span>Think. Create. Fix.</span>
+  <span>© 2026 Lanafix</span>
+</footer>
+
+<script>
+const form = document.getElementById('form');
+const KEY = 'lanafix-vragenlijst';
+const colorsBox = document.getElementById('colors');
+
+function addColor(val) {
+  if (colorsBox.querySelectorAll('.color').length >= 5) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'color';
+  wrap.innerHTML = '<input type="color" aria-label="Kies een kleur"><code></code><button type="button" aria-label="Kleur verwijderen">&times;</button>';
+  const inp = wrap.querySelector('input'), code = wrap.querySelector('code');
+  inp.value = val; code.textContent = val;
+  inp.addEventListener('input', () => { code.textContent = inp.value; save(); });
+  wrap.querySelector('button').addEventListener('click', () => { wrap.remove(); toggleAdd(); save(); });
+  colorsBox.insertBefore(wrap, addBtn);
+  toggleAdd();
+}
+const addBtn = document.createElement('button');
+addBtn.type = 'button'; addBtn.className = 'add'; addBtn.textContent = '+ kleur kiezen';
+addBtn.addEventListener('click', () => { addColor('#9b5de5'); const w = colorsBox.querySelectorAll('.color'); w[w.length - 1].querySelector('input').click(); save(); });
+colorsBox.appendChild(addBtn);
+function toggleAdd() { addBtn.style.display = colorsBox.querySelectorAll('.color').length >= 5 ? 'none' : ''; }
+
+function chosenColors() {
+  return [...colorsBox.querySelectorAll('.color')].map(c => c.querySelector('input').value);
+}
+
+function collect() {
+  const out = [];
+  const seen = new Set();
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(el => {
+    const n = el.name;
+    if (seen.has(n)) return;
+    if (el.type === 'checkbox' || el.type === 'radio') {
+      seen.add(n);
+      const v = [...form.querySelectorAll(`[name="${n}"]:checked`)].map(x => x.value);
+      out.push([n, v.join(', ')]);
+    } else {
+      out.push([n, el.value.trim()]);
+    }
+  });
+  return out;
+}
+
+function save() {
+  const data = {};
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(el => {
+    if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); }
+    else data[el.name] = el.value;
+  });
+  data.__colors = chosenColors();
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  progress();
+}
+
+function load() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (data && data.__colors && data.__colors.length) {
+    data.__colors.forEach(addColor);
+  }
+  if (!data) return;
+  form.querySelectorAll('input[name], textarea[name], select[name]').forEach(el => {
+    const v = data[el.name];
+    if (v == null) return;
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = Array.isArray(v) && v.includes(el.value);
+    else el.value = v;
+  });
+}
+
+function progress() {
+  const sets = [...form.querySelectorAll('fieldset')];
+  const filled = sets.filter(fs => [...fs.querySelectorAll('input[name], textarea, select')].some(el =>
+    (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value.trim() !== '')).length;
+  document.getElementById('bar').style.width = (filled / sets.length * 100) + '%';
+}
+
+function buildText() {
+  const lines = ['Vragenlijst website · Lanafix', ''];
+  const sections = [...form.querySelectorAll('fieldset')];
+  sections.forEach(fs => {
+    lines.push('== ' + fs.querySelector('legend').textContent.replace(/^\d+/, m => m + '. ') + ' ==');
+    const names = new Set();
+    fs.querySelectorAll('[name]').forEach(el => names.add(el.name));
+    const all = collect();
+    names.forEach(n => {
+      const v = (all.find(x => x[0] === n) || [n, ''])[1];
+      lines.push(n + ': ' + (v || '-'));
+    });
+    if (fs.querySelector('#colors')) {
+      const c = chosenColors();
+      lines.push('Gekozen kleuren: ' + (c.length ? c.join(', ') : '-'));
+    }
+    if (fs.querySelector('#bestanden')) {
+      const f = [...document.getElementById('bestanden').files].map(x => x.name);
+      lines.push('Bestanden (als bijlage): ' + (f.length ? f.join(', ') : '-'));
+    }
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function mailto() {
+  const naam = document.getElementById('sitenaam').value.trim();
+  const subject = 'Vragenlijst website' + (naam ? ': ' + naam : '');
+  return 'mailto:info@lanafix.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildText());
+}
+
+form.addEventListener('input', e => { const fs = e.target.closest('fieldset'); if (fs && ![...fs.querySelectorAll('[required]')].some(el => !el.value.trim())) fs.classList.remove('bad'); save(); });
+form.addEventListener('change', save);
+document.getElementById('bestanden').addEventListener('change', e => {
+  document.getElementById('fileslist').innerHTML = [...e.target.files].map(f => '<li>📎 ' + f.name.replace(/[<>&]/g, '') + '</li>').join('');
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('err');
+  form.querySelectorAll('fieldset').forEach(f => f.classList.remove('bad'));
+  const missing = [...form.querySelectorAll('[required]')].filter(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+  if (missing.length) {
+    missing.forEach(el => el.closest('fieldset').classList.add('bad'));
+    err.textContent = 'Vul de velden met een * nog in.';
+    missing[0].focus();
+    return;
+  }
+  err.textContent = '';
+  const url = mailto();
+  document.getElementById('again').href = url;
+  location.href = url;
+  form.style.display = 'none';
+  document.querySelector('.q-progress').style.display = 'none';
+  document.getElementById('done').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(buildText()); e.target.textContent = 'Gekopieerd!'; }
+  catch (x) { e.target.textContent = 'Kopiëren lukte niet'; }
+});
+document.getElementById('back').addEventListener('click', () => {
+  form.style.display = ''; document.querySelector('.q-progress').style.display = '';
+  document.getElementById('done').classList.remove('show');
+});
+
+load(); progress();
+</script>
+</body>
+</html>
