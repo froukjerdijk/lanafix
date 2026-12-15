@@ -402,3 +402,4 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 
 .grid .tag.soon { position: absolute; top: 24px; right: 24px; margin: 0 !important; background: rgba(123, 63, 228, .12); }
 #diensten .panel { position: relative; }
+.reviews-line { margin-top: 18px !important; }
