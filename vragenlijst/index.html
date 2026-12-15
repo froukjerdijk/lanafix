@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=20261215a">
+<link rel="stylesheet" href="../style.css?v=20261215b">
 <style>
 .q-hero { text-align: center; padding: clamp(48px, 8vw, 90px) 0 10px; }
 .q-hero h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); }
@@ -69,6 +69,9 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .color button { border: none; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 0 2px; }
 .add { font: inherit; font-weight: 600; color: var(--teal-deep); background: none; border: 1.5px dashed var(--teal-light); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .add:hover { background: var(--bg-soft); }
+.budget-link { color: var(--teal-deep); font-weight: 700; }
+.nav .pill { white-space: nowrap; }
+@media (max-width: 520px) { .hide-m { display: none; } }
 .req { color: var(--teal); }
 .send { text-align: center; padding: 10px 0 0; }
 .send .pill { border: none; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 14px 34px; cursor: pointer; }
@@ -89,8 +92,9 @@ fieldset.bad { border-color: #e7a3b5; }
 <header class="nav">
   <a class="brand" href="../"><img src="../logo.svg?v=2" alt="Lanafix"></a>
   <nav>
-    <a href="../#diensten">Diensten</a>
-    <a class="pill" href="../#contact">Contact</a>
+    <a href="../#tarieven">Tarieven</a>
+    <a href="../#contact">Contact</a>
+    <a class="pill" href="../">&larr; Terug<span class="hide-m"> naar home</span></a>
   </nav>
 </header>
 
@@ -230,8 +234,8 @@ fieldset.bad { border-color: #e7a3b5; }
       <legend><span class="nr">9</span>Tot slot</legend>
       <div class="two">
         <div><label class="f" for="wanneer">Wanneer moet de site online? <small>(optioneel)</small></label><input type="date" id="wanneer" name="Gewenste datum online"></div>
-        <div><label class="f" for="budget">Wat is je budget ongeveer? <small>(optioneel)</small></label>
-          <select id="budget" name="Budget"><option value="">Kies…</option><option>Tot €250</option><option>€250 tot €500</option><option>€500 tot €1.000</option><option>Meer dan €1.000</option><option>Weet ik nog niet</option></select></div>
+        <div><label class="f" for="budget">Wat is je budget ongeveer? <small>(optioneel, <a class="budget-link" href="../#tarieven" target="_blank" rel="noopener">bekijk onze tarieven</a>)</small></label>
+          <select id="budget" name="Budget"><option value="">Kies…</option><option>Tot €750</option><option>€750 tot €1.500</option><option>€1.500 tot €3.000</option><option>Meer dan €3.000</option><option>Weet ik nog niet</option></select></div>
       </div>
       <label class="f" for="extra">Wil je nog iets kwijt? <small>(optioneel)</small></label>
       <textarea id="extra" name="Overige opmerkingen" placeholder="Alles wat je verder belangrijk vindt."></textarea>
