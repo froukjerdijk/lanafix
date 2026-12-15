@@ -400,3 +400,6 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 .prices .featured { border: 2px solid var(--teal); }
 .prices-note { color: var(--muted); font-size: .95rem; margin: 18px 0 0; }
 .prices-note a { color: var(--teal-deep); font-weight: 700; }
+
+.grid .tag.soon { position: absolute; top: 24px; right: 24px; margin: 0 !important; background: rgba(123, 63, 228, .12); }
+#diensten .panel { position: relative; }
