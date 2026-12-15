@@ -35,6 +35,11 @@ input[type=text], input[type=email], input[type=tel], input[type=url], input[typ
 textarea { min-height: 96px; resize: vertical; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(123, 63, 228, .12); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.two > div { display: flex; flex-direction: column; }
+.two > div > label.f { flex: 1; }
+select, input[type=date] { height: 48px; }
+select { appearance: none; -webkit-appearance: none; }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b21b6' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
 @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
 .chips label { cursor: pointer; }
@@ -223,8 +228,8 @@ fieldset.bad { border-color: #e7a3b5; }
     <fieldset>
       <legend><span class="nr">9</span>Tot slot</legend>
       <div class="two">
-        <div><label class="f" for="wanneer">Wanneer wil je de website online hebben? <small>(optioneel)</small></label><input type="date" id="wanneer" name="Gewenste datum online"></div>
-        <div><label class="f" for="budget">Wat is ongeveer je budget? <small>(optioneel)</small></label>
+        <div><label class="f" for="wanneer">Wanneer moet de site online? <small>(optioneel)</small></label><input type="date" id="wanneer" name="Gewenste datum online"></div>
+        <div><label class="f" for="budget">Wat is je budget ongeveer? <small>(optioneel)</small></label>
           <select id="budget" name="Budget"><option value="">Kies…</option><option>Tot €250</option><option>€250 tot €500</option><option>€500 tot €1.000</option><option>Meer dan €1.000</option><option>Weet ik nog niet</option></select></div>
       </div>
       <label class="f" for="extra">Wil je nog iets kwijt? <small>(optioneel)</small></label>
