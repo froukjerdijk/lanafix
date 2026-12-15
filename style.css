@@ -389,3 +389,6 @@ h1 { text-transform: none; letter-spacing: -.01em; }
 .social:hover { transform: translateY(-3px); background: var(--teal-deep); }
 .contact .socials-line { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; }
 .contact .social { background: #fff; color: var(--teal-deep) !important; }
+
+.more { color: var(--teal-deep); font-weight: 700; text-decoration: none; }
+.more:hover { text-decoration: underline; }
