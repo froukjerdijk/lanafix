@@ -347,24 +347,25 @@ function progress() {
 }
 
 function buildText() {
-  const lines = ['Vragenlijst website · Lanafix', ''];
+  const lines = ['VRAGENLIJST WEBSITE · LANAFIX'];
   const sections = [...form.querySelectorAll('fieldset')];
+  const all = collect();
   sections.forEach(fs => {
-    lines.push('== ' + fs.querySelector('legend').textContent.replace(/^\d+/, m => m + '. ') + ' ==');
+    lines.push('');
+    lines.push(fs.querySelector('legend').textContent.replace(/^(\d+)\s*/, '$1. ').toUpperCase());
+    lines.push('--------------------');
     const names = new Set();
     fs.querySelectorAll('[name]').forEach(el => names.add(el.name));
-    const all = collect();
     names.forEach(n => {
       const v = (all.find(x => x[0] === n) || [n, ''])[1];
-      lines.push(n + ': ' + (v || '-'));
+      lines.push('• ' + n + ': ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '-'));
     });
     if (fs.querySelector('#colors')) {
       const c = chosenColors();
-      lines.push('Gekozen kleuren: ' + (c.length ? c.join(', ') : '-'));
+      lines.push('• Gekozen kleuren: ' + (c.length ? c.join(', ') : '-'));
     }
-    lines.push('');
   });
-  return lines.join('\n');
+  return lines.join('\r\n');
 }
 
 function mailto() {
